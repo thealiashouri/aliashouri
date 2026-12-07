@@ -361,17 +361,17 @@ export default function Home() {
             alt="علی آشوری - توسعه‌دهنده وب"
             fill
             priority
-            className="object-cover object-[18%_center] sm:object-[22%_center] lg:object-[25%_center]"
+            className="object-cover object-[15%_center] sm:object-[18%_center] lg:object-[20%_center]"
             sizes="100vw"
           />
-          {/* Strong overlay on the RIGHT for text readability, lighter on left to keep face clear */}
-          <div className="absolute inset-0 bg-gradient-to-r from-transparent via-[#070b14]/40 to-[#070b14]/95 sm:via-[#070b14]/35 sm:to-[#070b14]/92" />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#070b14]/85 via-transparent to-[#070b14]/30" />
-          <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_75%_45%,rgba(37,99,235,0.14),transparent_55%)]" />
+          {/* Overlay: transparent on LEFT (face clear), dark on RIGHT (text readable) */}
+          <div className="absolute inset-0 bg-gradient-to-r from-transparent from-0% via-[#070b14]/25 via-45% to-[#070b14]/96 to-100%" />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#070b14]/80 via-transparent to-[#070b14]/25" />
+          <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_80%_40%,rgba(37,99,235,0.12),transparent_50%)]" />
         </div>
 
-        {/* Content — forced to the RIGHT side */}
-        <div className="relative z-10 mx-auto flex min-h-[calc(100svh-72px)] max-w-7xl items-center justify-end px-5 py-14 sm:px-8 lg:py-20">
+        {/* Content on visual RIGHT (in RTL, justify-start places content on the right) */}
+        <div className="relative z-10 mx-auto flex min-h-[calc(100svh-72px)] max-w-7xl items-center justify-start px-5 py-14 sm:px-8 lg:py-20">
           <motion.div
             initial="hidden"
             animate="visible"
@@ -381,7 +381,7 @@ export default function Home() {
                 transition: { staggerChildren: reduceMotion ? 0 : 0.1 },
               },
             }}
-            className="w-full max-w-lg space-y-7 text-right sm:max-w-xl lg:max-w-lg"
+            className="w-full max-w-lg space-y-7 text-right sm:max-w-xl lg:max-w-[28rem]"
           >
             {/* Status badges */}
             <motion.div variants={fadeUp} className="flex flex-wrap items-center justify-end gap-2.5">
