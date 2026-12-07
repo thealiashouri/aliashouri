@@ -352,125 +352,133 @@ export default function Home() {
       {/* Hero Banner */}
       <section
         id="about"
-        className="relative min-h-[100svh] overflow-hidden pt-[72px]"
+        className="relative min-h-[100svh] overflow-hidden bg-[#070b14] pt-[72px]"
       >
-        {/* Background Image */}
+        {/* Background Image — person locked on the LEFT, never flipped */}
         <div className="absolute inset-0">
           <Image
             src="/hero-banner.jpg"
             alt="علی آشوری - توسعه‌دهنده وب"
             fill
             priority
-            className="object-cover object-[70%_center] sm:object-[75%_center]"
+            className="object-cover object-[18%_center] sm:object-[22%_center] lg:object-[25%_center]"
             sizes="100vw"
           />
-          {/* Overlay for readability - stronger on left for RTL text */}
-          <div className="absolute inset-0 bg-gradient-to-l from-black/80 via-black/55 to-black/30 sm:from-black/75 sm:via-black/45 sm:to-transparent" />
-          <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-black/20" />
+          {/* Strong overlay on the RIGHT for text readability, lighter on left to keep face clear */}
+          <div className="absolute inset-0 bg-gradient-to-r from-transparent via-[#070b14]/40 to-[#070b14]/95 sm:via-[#070b14]/35 sm:to-[#070b14]/92" />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#070b14]/85 via-transparent to-[#070b14]/30" />
+          <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_75%_45%,rgba(37,99,235,0.14),transparent_55%)]" />
         </div>
 
-        {/* Content */}
-        <div className="relative z-10 mx-auto flex min-h-[calc(100svh-72px)] max-w-7xl flex-col justify-center px-5 py-16 sm:px-8 lg:py-24">
+        {/* Content — forced to the RIGHT side */}
+        <div className="relative z-10 mx-auto flex min-h-[calc(100svh-72px)] max-w-7xl items-center justify-end px-5 py-14 sm:px-8 lg:py-20">
           <motion.div
             initial="hidden"
             animate="visible"
             variants={{
               hidden: {},
               visible: {
-                transition: { staggerChildren: reduceMotion ? 0 : 0.12 },
+                transition: { staggerChildren: reduceMotion ? 0 : 0.1 },
               },
             }}
-            className="max-w-2xl space-y-6 text-right"
+            className="w-full max-w-lg space-y-7 text-right sm:max-w-xl lg:max-w-lg"
           >
-            {/* Eyebrow */}
-            <motion.div variants={fadeUp} className="flex flex-wrap items-center gap-3">
-              <span className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 py-1.5 text-xs font-semibold tracking-wide text-white/90 backdrop-blur-md">
-                CURRICULUM VITAE
+            {/* Status badges */}
+            <motion.div variants={fadeUp} className="flex flex-wrap items-center justify-end gap-2.5">
+              <span className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.05] px-3.5 py-1.5 text-[11px] font-medium tracking-[0.14em] text-slate-300 backdrop-blur-md">
+                SOFTWARE ENGINEER
               </span>
-              <span className="inline-flex items-center gap-2 rounded-full border border-emerald-400/30 bg-emerald-500/20 px-3 py-1.5 text-xs font-medium text-emerald-200 backdrop-blur-md">
-                <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-emerald-400" />
-                آماده همکاری
+              <span className="inline-flex items-center gap-2 rounded-full border border-blue-400/25 bg-blue-500/10 px-3 py-1.5 text-[11px] font-medium text-blue-200 backdrop-blur-md">
+                <span className="relative flex h-1.5 w-1.5">
+                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-blue-400 opacity-50" />
+                  <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-blue-400" />
+                </span>
+                Available for work
               </span>
             </motion.div>
 
-            {/* Main Title */}
-            <motion.div variants={fadeUp}>
-              <h1 className="text-4xl font-black leading-[1.2] tracking-tight text-white sm:text-5xl md:text-6xl lg:text-7xl">
-                <span className="block">رزومه</span>
-                <span className="bg-gradient-to-l from-blue-400 via-blue-300 to-cyan-300 bg-clip-text text-transparent">
-                  حرفه‌ای
+            {/* Heading */}
+            <motion.div variants={fadeUp} className="space-y-3">
+              <p className="text-sm font-medium tracking-wide text-slate-400 sm:text-base">
+                سلام، من
+              </p>
+              <h1 className="text-4xl font-black leading-[1.12] tracking-tight text-white sm:text-5xl md:text-6xl">
+                علی{" "}
+                <span className="bg-gradient-to-l from-blue-400 via-sky-300 to-blue-200 bg-clip-text text-transparent">
+                  آشوری
                 </span>
               </h1>
+              <p className="max-w-md text-base leading-8 text-slate-300/90 sm:text-[17px] sm:leading-9">
+                توسعه‌دهنده فول‌استک و مهندس نرم‌افزار.
+                <br className="hidden sm:block" />
+                ساخت محصولات دیجیتال مدرن، سریع و دقیق.
+              </p>
             </motion.div>
 
-            {/* Subtitle */}
-            <motion.p
-              variants={fadeUp}
-              className="max-w-lg text-base leading-8 text-white/80 sm:text-lg"
-            >
-              یک متخصص جزئی‌نگر با اشتیاق به تکنولوژی و نوآوری.
-              <br className="hidden sm:block" />
-              توسعه‌دهنده فول‌استک و مهندس نرم‌افزار.
-            </motion.p>
-
-            {/* Skill Pills */}
-            <motion.div variants={fadeUp} className="flex flex-wrap gap-2.5 pt-1">
-              <span className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 py-2 text-xs font-medium text-white backdrop-blur-md transition hover:bg-white/20">
-                <Code2 size={14} className="text-blue-300" />
-                Development
-              </span>
-              <span className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 py-2 text-xs font-medium text-white backdrop-blur-md transition hover:bg-white/20">
-                <Database size={14} className="text-blue-300" />
-                Data Analysis
-              </span>
-              <span className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 py-2 text-xs font-medium text-white backdrop-blur-md transition hover:bg-white/20">
-                <Cpu size={14} className="text-blue-300" />
-                Problem Solving
-              </span>
+            {/* Glass skill chips */}
+            <motion.div variants={fadeUp} className="flex flex-wrap justify-end gap-2.5">
+              {[
+                { label: "Full-Stack", icon: Code2 },
+                { label: "Next.js / React", icon: Layers3 },
+                { label: "UI Engineering", icon: Monitor },
+              ].map((item) => (
+                <span
+                  key={item.label}
+                  className="inline-flex items-center gap-2 rounded-xl border border-white/10 bg-white/[0.06] px-3.5 py-2 text-xs font-medium text-slate-200 backdrop-blur-md transition hover:border-blue-400/35 hover:bg-white/[0.1]"
+                >
+                  <item.icon size={13} className="text-blue-300" />
+                  {item.label}
+                </span>
+              ))}
             </motion.div>
 
-            {/* CTA Buttons */}
-            <motion.div variants={fadeUp} className="flex flex-wrap gap-3 pt-4">
+            {/* CTAs */}
+            <motion.div variants={fadeUp} className="flex flex-wrap items-center justify-end gap-3 pt-1">
               <a
                 href="#projects"
-                className="group inline-flex items-center gap-2.5 rounded-full bg-blue-500 px-7 py-3.5 text-sm font-bold text-white shadow-xl shadow-blue-500/30 transition hover:-translate-y-0.5 hover:bg-blue-400"
+                className="group inline-flex items-center gap-2.5 rounded-xl bg-blue-600 px-6 py-3.5 text-sm font-bold text-white shadow-lg shadow-blue-600/30 transition hover:-translate-y-0.5 hover:bg-blue-500 hover:shadow-blue-500/40"
               >
                 مشاهده نمونه‌کارها
                 <ArrowLeft size={16} className="transition-transform group-hover:-translate-x-1" />
               </a>
-
               <a
                 href="#contact"
-                className="inline-flex items-center gap-2 rounded-full border border-white/30 bg-white/10 px-7 py-3.5 text-sm font-bold text-white backdrop-blur-md transition hover:bg-white/20"
+                className="inline-flex items-center gap-2 rounded-xl border border-white/15 bg-white/[0.04] px-6 py-3.5 text-sm font-semibold text-white backdrop-blur-md transition hover:border-white/25 hover:bg-white/[0.08]"
               >
-                <Mail size={16} />
-                شروع همکاری
+                <Mail size={15} />
+                تماس با من
               </a>
             </motion.div>
 
-            {/* Name tag */}
+            {/* Meta row */}
             <motion.div
               variants={fadeUp}
-              className="flex items-center gap-3 border-t border-white/15 pt-6"
+              className="flex flex-wrap items-center justify-end gap-x-5 gap-y-2 border-t border-white/10 pt-6 text-xs text-slate-400"
             >
-              <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-blue-500 text-sm font-black text-white shadow-lg shadow-blue-500/30">
-                AA
+              <span className="flex items-center gap-1.5">
+                <span className="h-1 w-1 rounded-full bg-blue-400" />
+                Next.js & Django
               </span>
-              <div>
-                <p className="text-sm font-bold text-white">علی آشوری</p>
-                <p className="text-xs text-white/60">Web Developer & Software Engineer</p>
-              </div>
+              <span className="flex items-center gap-1.5">
+                <span className="h-1 w-1 rounded-full bg-blue-400" />
+                Clean Architecture
+              </span>
+              <span className="flex items-center gap-1.5">
+                <span className="h-1 w-1 rounded-full bg-blue-400" />
+                Performance First
+              </span>
             </motion.div>
           </motion.div>
         </div>
 
-        {/* Scroll indicator */}
+        {/* Bottom fade + scroll */}
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-[#070b14] to-transparent" />
         <a
           href="#skills"
-          className="absolute bottom-6 left-1/2 z-10 flex -translate-x-1/2 flex-col items-center gap-1.5 text-[10px] text-white/50 transition hover:text-white/80"
+          className="absolute bottom-5 left-1/2 z-10 flex -translate-x-1/2 flex-col items-center gap-1 text-[10px] tracking-[0.2em] text-slate-500 transition hover:text-slate-300"
         >
-          <span>ادامه</span>
-          <ChevronDown size={18} className="animate-bounce" />
+          <span>SCROLL</span>
+          <ChevronDown size={16} className="animate-bounce opacity-70" />
         </a>
       </section>
 
