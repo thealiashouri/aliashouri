@@ -22,7 +22,6 @@ import {
   ExternalLink,
 } from "lucide-react";
 
-import Hero3D from "@/components/Hero3D";
 import ContactForm from "@/components/ContactForm";
 
 const skills = [
@@ -350,138 +349,128 @@ export default function Home() {
         )}
       </header>
 
-      {/* Hero */}
+      {/* Hero Banner */}
       <section
         id="about"
-        className="relative mx-auto grid min-h-[740px] max-w-7xl grid-cols-1 items-center gap-8 px-5 pb-16 pt-32 sm:px-8 lg:min-h-[800px] lg:grid-cols-2 lg:gap-4 lg:pt-28"
+        className="relative min-h-[100svh] overflow-hidden pt-[72px]"
       >
-        <div className="pointer-events-none absolute -right-40 top-20 h-80 w-80 rounded-full bg-blue-500/10 blur-[100px]" />
-        <div className="pointer-events-none absolute bottom-10 left-0 h-72 w-72 rounded-full bg-violet-500/[0.08] blur-[100px]" />
+        {/* Background Image */}
+        <div className="absolute inset-0">
+          <Image
+            src="/hero-banner.jpg"
+            alt="علی آشوری - توسعه‌دهنده وب"
+            fill
+            priority
+            className="object-cover object-[70%_center] sm:object-[75%_center]"
+            sizes="100vw"
+          />
+          {/* Overlay for readability - stronger on left for RTL text */}
+          <div className="absolute inset-0 bg-gradient-to-l from-black/80 via-black/55 to-black/30 sm:from-black/75 sm:via-black/45 sm:to-transparent" />
+          <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-black/20" />
+        </div>
 
-        <motion.div
-          initial="hidden"
-          animate="visible"
-          variants={{
-            hidden: {},
-            visible: {
-              transition: { staggerChildren: reduceMotion ? 0 : 0.12 },
-            },
-          }}
-          className="relative z-10 space-y-7"
-        >
-          <motion.div variants={fadeUp} className="flex flex-wrap gap-2">
-            <span className="inline-flex items-center gap-2 rounded-full border border-blue-500/20 bg-blue-500/5 px-4 py-2 text-xs font-semibold text-blue-700 dark:text-blue-300">
-              <Cpu size={15} />
-              مهندس کامپیوتر و سخت‌افزار
-            </span>
-
-            <span className="inline-flex items-center gap-2 rounded-full border border-emerald-500/20 bg-emerald-500/5 px-4 py-2 text-xs font-medium text-emerald-700 dark:text-emerald-300">
-              <span className="h-2 w-2 rounded-full bg-emerald-500" />
-              آماده بررسی پروژه‌های جدید
-            </span>
-          </motion.div>
-
-          <motion.div variants={fadeUp}>
-            <p className="mb-3 text-lg font-medium text-slate-500 dark:text-slate-400">سلام، من</p>
-
-            <h1 className="text-5xl font-black leading-[1.35] tracking-tight text-slate-950 dark:text-white sm:text-6xl lg:text-7xl">
-              علی
-              <br />
-              <span className="bg-gradient-to-l from-blue-500 via-blue-600 to-violet-500 bg-clip-text text-transparent">
-                آشوری
+        {/* Content */}
+        <div className="relative z-10 mx-auto flex min-h-[calc(100svh-72px)] max-w-7xl flex-col justify-center px-5 py-16 sm:px-8 lg:py-24">
+          <motion.div
+            initial="hidden"
+            animate="visible"
+            variants={{
+              hidden: {},
+              visible: {
+                transition: { staggerChildren: reduceMotion ? 0 : 0.12 },
+              },
+            }}
+            className="max-w-2xl space-y-6 text-right"
+          >
+            {/* Eyebrow */}
+            <motion.div variants={fadeUp} className="flex flex-wrap items-center gap-3">
+              <span className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 py-1.5 text-xs font-semibold tracking-wide text-white/90 backdrop-blur-md">
+                CURRICULUM VITAE
               </span>
-              <span className="text-blue-500">.</span>
-            </h1>
-          </motion.div>
+              <span className="inline-flex items-center gap-2 rounded-full border border-emerald-400/30 bg-emerald-500/20 px-3 py-1.5 text-xs font-medium text-emerald-200 backdrop-blur-md">
+                <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-emerald-400" />
+                آماده همکاری
+              </span>
+            </motion.div>
 
-          <motion.p
-            variants={fadeUp}
-            className="max-w-xl text-base leading-9 text-slate-600 dark:text-slate-400 sm:text-lg"
-          >
-            توسعه‌دهنده وب و علاقه‌مند به ساخت محصولات دیجیتال مدرن؛ از طراحی رابط کاربری تا توسعه بک‌اند و اتصال دنیای
-            سخت‌افزار به نرم‌افزار.
-          </motion.p>
+            {/* Main Title */}
+            <motion.div variants={fadeUp}>
+              <h1 className="text-4xl font-black leading-[1.2] tracking-tight text-white sm:text-5xl md:text-6xl lg:text-7xl">
+                <span className="block">رزومه</span>
+                <span className="bg-gradient-to-l from-blue-400 via-blue-300 to-cyan-300 bg-clip-text text-transparent">
+                  حرفه‌ای
+                </span>
+              </h1>
+            </motion.div>
 
-          <motion.div variants={fadeUp} className="flex flex-wrap gap-3 pt-1">
-            <a
-              href="#projects"
-              className="group inline-flex items-center gap-3 rounded-xl bg-blue-600 px-6 py-3.5 text-sm font-bold text-white shadow-xl shadow-blue-600/20 transition hover:-translate-y-1 hover:bg-blue-700"
+            {/* Subtitle */}
+            <motion.p
+              variants={fadeUp}
+              className="max-w-lg text-base leading-8 text-white/80 sm:text-lg"
             >
-              مشاهده نمونه‌کارها
-              <ArrowLeft size={17} className="transition-transform group-hover:-translate-x-1" />
-            </a>
+              یک متخصص جزئی‌نگر با اشتیاق به تکنولوژی و نوآوری.
+              <br className="hidden sm:block" />
+              توسعه‌دهنده فول‌استک و مهندس نرم‌افزار.
+            </motion.p>
 
-            <a
-              href="#contact"
-              className="inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-white/70 px-6 py-3.5 text-sm font-bold text-slate-700 transition hover:border-blue-500/40 hover:text-blue-600 dark:border-white/10 dark:bg-white/[0.03] dark:text-slate-200 dark:hover:text-blue-400"
+            {/* Skill Pills */}
+            <motion.div variants={fadeUp} className="flex flex-wrap gap-2.5 pt-1">
+              <span className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 py-2 text-xs font-medium text-white backdrop-blur-md transition hover:bg-white/20">
+                <Code2 size={14} className="text-blue-300" />
+                Development
+              </span>
+              <span className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 py-2 text-xs font-medium text-white backdrop-blur-md transition hover:bg-white/20">
+                <Database size={14} className="text-blue-300" />
+                Data Analysis
+              </span>
+              <span className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 py-2 text-xs font-medium text-white backdrop-blur-md transition hover:bg-white/20">
+                <Cpu size={14} className="text-blue-300" />
+                Problem Solving
+              </span>
+            </motion.div>
+
+            {/* CTA Buttons */}
+            <motion.div variants={fadeUp} className="flex flex-wrap gap-3 pt-4">
+              <a
+                href="#projects"
+                className="group inline-flex items-center gap-2.5 rounded-full bg-blue-500 px-7 py-3.5 text-sm font-bold text-white shadow-xl shadow-blue-500/30 transition hover:-translate-y-0.5 hover:bg-blue-400"
+              >
+                مشاهده نمونه‌کارها
+                <ArrowLeft size={16} className="transition-transform group-hover:-translate-x-1" />
+              </a>
+
+              <a
+                href="#contact"
+                className="inline-flex items-center gap-2 rounded-full border border-white/30 bg-white/10 px-7 py-3.5 text-sm font-bold text-white backdrop-blur-md transition hover:bg-white/20"
+              >
+                <Mail size={16} />
+                شروع همکاری
+              </a>
+            </motion.div>
+
+            {/* Name tag */}
+            <motion.div
+              variants={fadeUp}
+              className="flex items-center gap-3 border-t border-white/15 pt-6"
             >
-              <Mail size={17} />
-              تماس با من
-            </a>
+              <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-blue-500 text-sm font-black text-white shadow-lg shadow-blue-500/30">
+                AA
+              </span>
+              <div>
+                <p className="text-sm font-bold text-white">علی آشوری</p>
+                <p className="text-xs text-white/60">Web Developer & Software Engineer</p>
+              </div>
+            </motion.div>
           </motion.div>
+        </div>
 
-          <motion.div
-            variants={fadeUp}
-            className="flex flex-wrap gap-x-6 gap-y-3 border-t border-slate-200/80 pt-6 text-xs text-slate-500 dark:border-white/10 dark:text-slate-400 sm:text-sm"
-          >
-            <span className="flex items-center gap-2">
-              <Code2 size={16} className="text-blue-500" />
-              توسعه فول‌استک
-            </span>
-            <span className="flex items-center gap-2">
-              <Layers3 size={16} className="text-blue-500" />
-              رابط کاربری مدرن
-            </span>
-          </motion.div>
-        </motion.div>
-
-        <motion.div
-          initial={{ opacity: 0, scale: reduceMotion ? 1 : 0.92 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.8, delay: 0.15 }}
-          className="relative mx-auto w-full max-w-xl lg:max-w-none"
-        >
-          <div className="absolute inset-[12%] rounded-full bg-blue-500/10 blur-[70px]" />
-
-          <div className="relative">
-            <Hero3D />
-          </div>
-
-          <motion.div
-            animate={reduceMotion ? undefined : { y: [0, -6, 0] }}
-            transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
-            className="absolute right-0 top-6 hidden items-center gap-3 rounded-2xl border border-slate-200/80 bg-white/90 p-3 shadow-xl backdrop-blur-xl dark:border-white/10 dark:bg-slate-900/90 sm:flex"
-          >
-            <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-blue-500/10 text-blue-600 dark:text-blue-400">
-              <Code2 size={20} />
-            </span>
-            <span>
-              <span className="block text-xs font-bold text-slate-900 dark:text-white">Clean Code</span>
-              <span className="mt-1 block text-[10px] text-slate-500">کیفیت در توسعه</span>
-            </span>
-          </motion.div>
-
-          <motion.div
-            animate={reduceMotion ? undefined : { y: [0, 6, 0] }}
-            transition={{ duration: 4.5, repeat: Infinity, ease: "easeInOut" }}
-            className="absolute bottom-8 left-0 hidden items-center gap-3 rounded-2xl border border-slate-200/80 bg-white/90 p-3 shadow-xl backdrop-blur-xl dark:border-white/10 dark:bg-slate-900/90 sm:flex"
-          >
-            <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-violet-500/10 text-violet-500">
-              <Monitor size={20} />
-            </span>
-            <span>
-              <span className="block text-xs font-bold text-slate-900 dark:text-white">Modern Web</span>
-              <span className="mt-1 block text-[10px] text-slate-500">تجربه دیجیتال</span>
-            </span>
-          </motion.div>
-        </motion.div>
-
+        {/* Scroll indicator */}
         <a
           href="#skills"
-          className="absolute bottom-5 left-1/2 hidden -translate-x-1/2 flex-col items-center gap-2 text-[10px] text-slate-400 lg:flex"
+          className="absolute bottom-6 left-1/2 z-10 flex -translate-x-1/2 flex-col items-center gap-1.5 text-[10px] text-white/50 transition hover:text-white/80"
         >
-          <span>ادامه را ببینید</span>
-          <ChevronDown size={18} />
+          <span>ادامه</span>
+          <ChevronDown size={18} className="animate-bounce" />
         </a>
       </section>
 
